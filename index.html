@@ -1,0 +1,1368 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acupression animale MTC · chien, chat et autres</title><style>*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;margin:0;background:#f3ede2;color:#2b2a24}
+header{background:linear-gradient(120deg,#26402f,#3d5f47);color:#f6efe0;padding:26px 22px;border-bottom:5px solid #8b5a2b}
+.hin{max-width:860px;margin:auto;display:flex;gap:16px;align-items:center}.hin svg{width:70px;height:70px;flex:none}
+h1{margin:0;font-size:26px;letter-spacing:.3px}header p{margin:5px 0 0;font-family:system-ui,sans-serif;font-size:13px;opacity:.85}
+h2{margin:0 0 10px;font-size:18px;color:#26402f}
+nav{display:flex;gap:2px;padding:0 8px;max-width:100vw;background:#fffaf0;border-bottom:1px solid #ddd0b8;position:sticky;top:0;z-index:2;font-family:system-ui,sans-serif}
+nav{overflow-x:auto;-webkit-overflow-scrolling:touch}nav button{flex:none;white-space:nowrap;padding:13px 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;font-size:15px;color:#6b6250}
+nav .on{border-color:#8b5a2b;color:#26402f;font-weight:600}
+main{max-width:860px;margin:auto;padding:18px;font-family:system-ui,sans-serif}.card{background:#fffaf0;border:1px solid #e5d9c1;border-radius:12px;padding:18px;margin:0 0 14px}
+.row{display:flex;gap:8px}#q,#pq{flex:1;width:100%;padding:13px 14px;font-size:16px;border:1px solid #cdbf9f;border-radius:8px;background:#fff}
+.btn{padding:12px 18px;background:#8b5a2b;color:#fff;border:0;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}.btn:hover{background:#6b4320}
+#validate{margin-top:12px;width:100%;background:#26402f}.chip{display:inline-block;margin:10px 8px 0 0;padding:9px 14px;background:#e9efe4;border:1px solid #9db39a;border-radius:20px;cursor:pointer}.chip:hover{background:#d3e0cd}
+label{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #eee3cc;cursor:pointer}label input{width:18px;height:18px}
+.bar{height:10px;background:#e6dcc4;border-radius:5px;margin:6px 0}.bar i{display:block;height:10px;background:#3d5f47;border-radius:5px}
+.tag{display:inline-block;background:#3d5f47;color:#fff;border-radius:6px;padding:4px 9px;margin:3px 5px 3px 0;cursor:pointer;font-weight:600;font-size:14px}
+.n{font-size:13px;color:#6b6250;margin:4px 0}.pc{float:right;font-weight:700;color:#8b5a2b}
+#modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:5}#modal[hidden]{display:none}
+#modal>div{background:#fffaf0;padding:22px;border-radius:12px;max-width:440px;margin:14px;max-height:85vh;overflow:auto;font-family:system-ui,sans-serif}
+.warn{background:#fff3cd;padding:8px 10px;border-radius:6px;font-size:13px}svg text{font-size:11px;fill:#2b2a24}[hidden]{display:none!important}</style><style>.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{border:1px solid #8a4f63;background:#fff;border-radius:20px;padding:4px 10px 4px 4px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}.chip.on{background:#8a4f63;color:#fff}.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;flex:none}.src a{display:block;margin:4px 0}</style><style>html,body{max-width:100%;overflow-x:hidden}.chips{max-width:100%}</style></head><body>
+<header><div class="hin"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e9d9b5" stroke-width="3"/><path d="M30 72 L34 46 Q36 30 52 24 L60 14 L64 26 Q76 30 74 44 L66 46 L62 58 L66 72 L60 72 L55 60 L44 60 L40 72Z" fill="#e9d9b5"/><circle cx="62" cy="32" r="2" fill="#26402f"/></svg><div><h1>Acupression animale · MTC</h1><p>Chien, chat et autres mammifères · données à valider par un vétérinaire · données à valider par un vétérinaire acupuncteur</p></div></div></header>
+<nav><button data-t="diag" class="on">Diagnostic</button><button data-t="pts">Points</button><button data-t="mer">Méridiens</button><button data-t="path">Pathologies</button><button data-t="map">Carte</button></nav><div id="spbar" class="chips" style="padding:8px 12px"></div><div id="spnote" class="card warn" hidden></div>
+<main>
+<section id="diag">
+<div class="card"><h2>1. Quel est le problème ?</h2>
+<form id="f1" action="javascript:void(0)"><div class="row"><input id="q" type="text" placeholder="Symptôme ou pathologie : fourbure, colique, souffle, épaule…" autocomplete="off"><button type="submit" id="go" class="btn">Rechercher</button></div></form>
+<div id="symlist"></div></div>
+<div class="card" id="signs" hidden><h2>2. Signes observés</h2><p class="n" id="symname"></p><div id="signbox"></div>
+<button type="button" class="btn" id="validate">Valider et voir le diagnostic</button></div>
+<div id="res" hidden><h2>3. Syndromes MTC probables</h2><div id="synres"></div></div>
+</section>
+<section id="pts" hidden><div class="card"><input id="pq" type="text" placeholder="Chercher un point : GI15, Jiang Jing, épaule, coude…"><div class="chips" id="chips"></div></div><div id="plist"></div></section>
+<section id="path" hidden><div class="card"><input id="paq" type="text" placeholder="Chercher une pathologie : fourbure, colique, souffle…"><div class="chips" id="pachips"></div><p class="n" style="margin:10px 0 0"><b>Par syndrome MTC</b></p><div class="chips" id="pasyn"></div></div><div id="palist"></div></section><section id="mer" hidden><div id="merl"></div></section><section id="map" hidden><div class="card"><h2>Carte schématique</h2><p class="n">Points placés par grande région. Touchez un point pour sa fiche.</p><div id="mapbox"></div></div><section id="srcsec" class="card src"><h2>Planches de référence (pays étrangers)</h2><p class="n">Liens vers des planches publiées par leurs éditeurs. Ce sont des œuvres protégées : l'application n'en reproduit aucune image.</p>
+<a href="https://www.animalacupressure.com/products/equine-meridian-acupressure-chart" target="_blank" rel="noopener">États-Unis · Animal Acupressure : planche 12 méridiens + Gouverneur/Conception, points Shu, Yuan, Jing</a>
+<a href="https://elementalacupressure.com/shop/les-meridiens-du-cheval/" target="_blank" rel="noopener">Canada · Elemental Acupressure : 12 méridiens sur squelette, 5 vues (version française)</a>
+<a href="https://www.acupunctureproducts.com/veterinary_acupuncture_charts.html" target="_blank" rel="noopener">États-Unis · Acupuncture Products : poster de plus de 170 points équins transposés</a>
+<a href="https://www.horse-acupuncture.com/books.html" target="_blank" rel="noopener">Australie · Allan Moffatt : 31 planches de méridiens équins</a>
+<a href="https://atlantic-points.com/equine-acupuncture-charts-2/" target="_blank" rel="noopener">Atlantic Points : cartes des 12 méridiens équins en ligne</a>
+<a href="https://editions-herve-eugene.fr/les-livres-equins-et-animaliers/les-planches-des-meridiens-du-cheval/" target="_blank" rel="noopener">France · Hervé Eugène : 9 planches A3 (squelette et muscles)</a>
+<a href="https://www.shiatsu-equin-normandie.com/planches-meridiens-acupuncture.html" target="_blank" rel="noopener">France · Shiatsu Équin Normandie : planches par paire de méridiens</a>
+<a href="https://keiraku.fr/" target="_blank" rel="noopener">France · Keiraku : atlas 3D de 277 points, 14 méridiens</a><h2 style="margin-top:16px">Normes et références chinoises</h2><p class="n">Consultables en ligne ou à acquérir. Non intégrées : le texte complet n'est pas lisible automatiquement.</p>
+<a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C1C5E29969359971105EADFB7DEC7354" target="_blank" rel="noopener">GB/T 41626-2022 · Nom et localisation des points d'acupuncture des équidés (norme nationale, en vigueur depuis 2023)</a>
+<a href="https://www.ndls.org.cn/standard/index?draftman=%E4%BB%87%E6%AD%A3%E8%8B%B1" target="_blank" rel="noopener">T/CVMA 210-2025 · Points du chien : nom, localisation, application clinique ; T/CVMA 187-2024 · Points du porc ; GB/T 42953-2023 · Termes de base de la médecine vétérinaire chinoise</a>
+<a href="https://www.ttbz.org.cn/upload/file/20210810/6376418695165965787244229.pdf" target="_blank" rel="noopener">Projet de norme sur les points du chien (T/CVMA, version pour commentaires) avec figures</a></section></section>
+</main><div id="modal" hidden></div>
+<script>const DATA={
+ "points": {
+  "GV20": [
+   "Baihui",
+   "Cent réunions",
+   "Vaisseau Gouverneur",
+   "Dépression sur la ligne médiane de la tête, au niveau du milieu des bases d'oreilles (ligne tracée entre les pointes des oreilles, au centre des conduits auditifs)",
+   "Point de croisement Gouverneur-Vessie. Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV17": [
+   "Naohu",
+   "Maison du cerveau",
+   "Vaisseau Gouverneur",
+   "Ligne médiane, au niveau du bord caudal des bases d'oreilles",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV26": [
+   "Shuigou",
+   "Rigole d'eau",
+   "Vaisseau Gouverneur",
+   "Ligne médiane, aux limites ventrales des narines (autre source : tiers supérieur de la gouttière de la lèvre supérieure)",
+   "Coma (avec R1 et MC6 vers TR5).",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV14": [
+   "Dazhui",
+   "Grande vertèbre",
+   "Vaisseau Gouverneur",
+   "Ligne médiane dorsale, entre C7 et T1",
+   "Forte fièvre ; Chaleur.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV4": [
+   "Mingmen",
+   "Porte de la vie",
+   "Vaisseau Gouverneur",
+   "Ligne médiane dorsale, entre L2 et L3",
+   "Froid (avec Baihui).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV3": [
+   "Yaoyangguan",
+   "Barrière du dos",
+   "Vaisseau Gouverneur",
+   "Plus grande dépression de la ligne médiane, entre L4 et L7 (selon la source)",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé / divergent",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV1": [
+   "Changqiang",
+   "Longue force",
+   "Vaisseau Gouverneur",
+   "Ligne médiane, entre l'anus et la queue",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "Baihui-LS": [
+   "Baihui lombo-sacré",
+   "Cent réunions",
+   "Extra-méridien",
+   "Ligne médiane dorsale, entre la dernière vertèbre lombaire et le sacrum",
+   "Froid (avec GV4). À ne pas confondre avec GV20.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI20": [
+   "Yingxiang",
+   "Accueil des parfums",
+   "Gros Intestin",
+   "Gouttière naso-labiale, à l'endroit le plus large de la narine, à environ 0,1 cun de la jonction poils-peau nue",
+   "Épistaxis, congestion et écoulement nasaux, paralysie faciale.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI11": [
+   "Quchi",
+   "Étang courbe",
+   "Gros Intestin",
+   "Face latérale du membre thoracique, à l'extrémité latérale du pli du coude, à mi-distance entre l'épicondyle latéral de l'humérus et le tendon du biceps, coude fléchi",
+   "Très utilisé. Chaleur.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI10": [
+   "Shousanli",
+   "Trois milles du bras",
+   "Gros Intestin",
+   "Face crânio-latérale du membre thoracique, 2 cun distalement à GI11, dans la gouttière entre l'extenseur radial du carpe et l'extenseur commun des doigts",
+   "Point tonique de Qi, analogue de E36 au membre thoracique : Vide de Qi, immunodéficience, Vent-Chaleur, prurit, diarrhée, douleur abdominale.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI15": [
+   "Jianyu",
+   "Os de l'épaule",
+   "Gros Intestin",
+   "Distalement et crânialement à l'acromion",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "TR14": [
+   "Jianliao",
+   "Fissure de l'épaule",
+   "Triple Réchauffeur",
+   "Distalement et caudalement à l'acromion",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "IG9": [
+   "Jianzhen",
+   "Épaule droite",
+   "Intestin Grêle",
+   "Caudalement à l'humérus, entre le deltoïde et le triceps",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB21": [
+   "Jianjing",
+   "Puits de l'épaule",
+   "Vésicule Biliaire",
+   "Le long du bord crânial de la scapula, à mi-chemin entre GV14 et l'acromion",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB20": [
+   "Fengchi",
+   "Étang du vent",
+   "Vésicule Biliaire",
+   "Dépression entre la crête occipitale et l'aile de l'atlas",
+   "Extérieur (Vent-Froid ou Vent-Chaleur, avec GI4) ; Vent.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB25": [
+   "Jingmen",
+   "Porte de la capitale",
+   "Vésicule Biliaire",
+   "Extrémité distale de la 13e côte",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB30": [
+   "Huantiao",
+   "Saut circulaire",
+   "Vésicule Biliaire",
+   "Dépression à mi-distance entre le grand trochanter et la tubérosité ischiatique",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB34": [
+   "Yanglingquan",
+   "Source de la colline Yang",
+   "Vésicule Biliaire",
+   "Distalement et crânialement à la tête de la fibula",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB14": [
+   "Yangbai",
+   "Blanc Yang",
+   "Vésicule Biliaire",
+   "Milieu du sourcil prolongé",
+   "Repère de l'œil.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "TR23": [
+   "Sizhukong",
+   "Creux de bambou de soie",
+   "Triple Réchauffeur",
+   "Niveau du canthus latéral, sur le prolongement du sourcil",
+   "Repère de l'œil.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V1": [
+   "Jingming",
+   "Éclat des yeux",
+   "Vessie",
+   "0,1 cun dorsalement au canthus médial",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V2": [
+   "Cuanzhu",
+   "Bambous assemblés",
+   "Vessie",
+   "Sur le rebord supra-orbitaire, à l'extrémité médiale du sourcil",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E1": [
+   "Chengqi",
+   "Réception des larmes",
+   "Estomac",
+   "Ventralement au centre de la pupille, juste à l'intérieur du rebord infra-orbitaire",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E2": [
+   "Sibai",
+   "Quatre blancs",
+   "Estomac",
+   "Au centre du foramen infra-orbitaire",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V11-V26": [
+   "Shu dorsaux (ligne interne)",
+   "Points Shu du dos",
+   "Vessie",
+   "Le long de la colonne, 1,5 cun latéralement à la ligne médiane dorsale (V11 à V26)",
+   "Voir les points individuels (V13 Poumon, V18 Foie, V20 Rate, V21 Estomac, V23 Rein, etc.).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V23": [
+   "Shenshu",
+   "Point Shu du Rein",
+   "Vessie",
+   "1,5 cun latéralement au bord caudal du processus épineux de L2",
+   "Point Shu dorsal du Rein.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V18": [
+   "Ganshu",
+   "Point Shu du Foie",
+   "Vessie",
+   "1,5 à 2 cm latéralement au processus épineux de T9",
+   "Point Shu dorsal du Foie.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V20": [
+   "Pishu",
+   "Point Shu de la Rate",
+   "Vessie",
+   "1,5 à 2 cm latéralement au processus épineux de T11",
+   "Point Shu dorsal de la Rate.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V21": [
+   "Weishu",
+   "Point Shu de l'Estomac",
+   "Vessie",
+   "Localisation à compléter",
+   "Point Shu dorsal de l'Estomac.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V14": [
+   "Jueyinshu",
+   "Point Shu du Péricarde",
+   "Vessie",
+   "Localisation à compléter",
+   "Calme le Shen et inhibe les vomissements (avec MC6).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V36": [
+   "Chengfu",
+   "Réception du soutien",
+   "Vessie",
+   "Ventralement à la tubérosité ischiatique, dans la gouttière entre le biceps fémoral et le semi-tendineux",
+   "Très utilisé.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V40": [
+   "Weizhong",
+   "Milieu du pli",
+   "Vessie",
+   "Centre du pli poplité",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "F8": [
+   "Ququan",
+   "Source courbe",
+   "Foie",
+   "Entre le condyle médial et l'insertion du semi-membraneux et du semi-tendineux",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "F13": [
+   "Zhangmen",
+   "Porte du chapitre",
+   "Foie",
+   "Extrémité distale de la 12e côte",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "F14": [
+   "Qimen",
+   "Porte du cycle",
+   "Foie",
+   "6e espace intercostal, au niveau des mamelles",
+   "Croisement avec la Vésicule Biliaire : toux, dyspnée, douleur thoracique, mammite, agalactie.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "R10": [
+   "Yingu",
+   "Vallée du Yin",
+   "Rein",
+   "Au niveau de V40, dans le creux poplité",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E36": [
+   "Zusanli",
+   "Trois milles de la jambe",
+   "Estomac",
+   "À 3 cun distalement à E35, sur le muscle tibial crânial",
+   "Point tonique de Qi ; stase alimentaire (avec VC12).",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E37": [
+   "Shangjuxu",
+   "Grand vide supérieur",
+   "Estomac",
+   "À 6 cun distalement à E35, face crâniale du tibia, sur le tibial crânial",
+   "Constipation (avec E25 et V25).",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E40": [
+   "Fenglong",
+   "Abondance",
+   "Estomac",
+   "À mi-chemin entre la malléole latérale et le sommet du tibia",
+   "Glaires.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC4": [
+   "Guanyuan",
+   "Barrière d'origine",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, caudalement à l'ombilic",
+   "Tonique général du Qi, chien et chat (avec VC6).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC6": [
+   "Qihai",
+   "Mer du Qi",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, caudalement à l'ombilic",
+   "Tonique général du Qi, chien et chat (avec VC4).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC11": [
+   "Jianli",
+   "Établir l'intérieur",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, 3 cun crânialement à l'ombilic",
+   "Peu utilisé.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC12": [
+   "Zhongwan",
+   "Cavité médiane",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, entre l'ombilic et le xiphoïde",
+   "Point d'alarme de l'Estomac, stase alimentaire (avec E36).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC13": [
+   "Shangwan",
+   "Cavité supérieure",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, 5 cun crânialement à l'ombilic",
+   "Croisement VC, E, IG : vomissements, douleur gastrique.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC14": [
+   "Juque",
+   "Grand palais",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, aux 3/4 de la distance entre l'ombilic et le xiphoïde",
+   "Point d'alarme du Cœur : douleur thoracique, arythmies, ulcères gastriques, épilepsie, vomissements.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC17": [
+   "Shanzhong",
+   "Milieu du thorax",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, 4e espace intercostal",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "MC6": [
+   "Neiguan",
+   "Barrière interne",
+   "Péricarde",
+   "Localisation à compléter",
+   "Calme le Shen et inhibe les vomissements (avec V14) ; coma (avec TR5, GV26, R1).",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ]
+ },
+ "chien": {
+  "GV20": [
+   "Baihui",
+   "Cent réunions",
+   "Vaisseau Gouverneur",
+   "Dépression sur la ligne médiane de la tête, au niveau du milieu des bases d'oreilles (ligne tracée entre les pointes des oreilles, au centre des conduits auditifs)",
+   "Point de croisement Gouverneur-Vessie. Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV17": [
+   "Naohu",
+   "Maison du cerveau",
+   "Vaisseau Gouverneur",
+   "Ligne médiane, au niveau du bord caudal des bases d'oreilles",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV26": [
+   "Shuigou",
+   "Rigole d'eau",
+   "Vaisseau Gouverneur",
+   "Ligne médiane, aux limites ventrales des narines (autre source : tiers supérieur de la gouttière de la lèvre supérieure)",
+   "Coma (avec R1 et MC6 vers TR5).",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV14": [
+   "Dazhui",
+   "Grande vertèbre",
+   "Vaisseau Gouverneur",
+   "Ligne médiane dorsale, entre C7 et T1",
+   "Forte fièvre ; Chaleur.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV4": [
+   "Mingmen",
+   "Porte de la vie",
+   "Vaisseau Gouverneur",
+   "Ligne médiane dorsale, entre L2 et L3",
+   "Froid (avec Baihui).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV3": [
+   "Yaoyangguan",
+   "Barrière du dos",
+   "Vaisseau Gouverneur",
+   "Plus grande dépression de la ligne médiane, entre L4 et L7 (selon la source)",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé / divergent",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GV1": [
+   "Changqiang",
+   "Longue force",
+   "Vaisseau Gouverneur",
+   "Ligne médiane, entre l'anus et la queue",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "Baihui-LS": [
+   "Baihui lombo-sacré",
+   "Cent réunions",
+   "Extra-méridien",
+   "Ligne médiane dorsale, entre la dernière vertèbre lombaire et le sacrum",
+   "Froid (avec GV4). À ne pas confondre avec GV20.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI20": [
+   "Yingxiang",
+   "Accueil des parfums",
+   "Gros Intestin",
+   "Gouttière naso-labiale, à l'endroit le plus large de la narine, à environ 0,1 cun de la jonction poils-peau nue",
+   "Épistaxis, congestion et écoulement nasaux, paralysie faciale.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI11": [
+   "Quchi",
+   "Étang courbe",
+   "Gros Intestin",
+   "Face latérale du membre thoracique, à l'extrémité latérale du pli du coude, à mi-distance entre l'épicondyle latéral de l'humérus et le tendon du biceps, coude fléchi",
+   "Très utilisé. Chaleur.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI10": [
+   "Shousanli",
+   "Trois milles du bras",
+   "Gros Intestin",
+   "Face crânio-latérale du membre thoracique, 2 cun distalement à GI11, dans la gouttière entre l'extenseur radial du carpe et l'extenseur commun des doigts",
+   "Point tonique de Qi, analogue de E36 au membre thoracique : Vide de Qi, immunodéficience, Vent-Chaleur, prurit, diarrhée, douleur abdominale.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "GI15": [
+   "Jianyu",
+   "Os de l'épaule",
+   "Gros Intestin",
+   "Distalement et crânialement à l'acromion",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "TR14": [
+   "Jianliao",
+   "Fissure de l'épaule",
+   "Triple Réchauffeur",
+   "Distalement et caudalement à l'acromion",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "IG9": [
+   "Jianzhen",
+   "Épaule droite",
+   "Intestin Grêle",
+   "Caudalement à l'humérus, entre le deltoïde et le triceps",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB21": [
+   "Jianjing",
+   "Puits de l'épaule",
+   "Vésicule Biliaire",
+   "Le long du bord crânial de la scapula, à mi-chemin entre GV14 et l'acromion",
+   "Indications à compléter.",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB20": [
+   "Fengchi",
+   "Étang du vent",
+   "Vésicule Biliaire",
+   "Dépression entre la crête occipitale et l'aile de l'atlas",
+   "Extérieur (Vent-Froid ou Vent-Chaleur, avec GI4) ; Vent.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB25": [
+   "Jingmen",
+   "Porte de la capitale",
+   "Vésicule Biliaire",
+   "Extrémité distale de la 13e côte",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB30": [
+   "Huantiao",
+   "Saut circulaire",
+   "Vésicule Biliaire",
+   "Dépression à mi-distance entre le grand trochanter et la tubérosité ischiatique",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB34": [
+   "Yanglingquan",
+   "Source de la colline Yang",
+   "Vésicule Biliaire",
+   "Distalement et crânialement à la tête de la fibula",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VB14": [
+   "Yangbai",
+   "Blanc Yang",
+   "Vésicule Biliaire",
+   "Milieu du sourcil prolongé",
+   "Repère de l'œil.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "TR23": [
+   "Sizhukong",
+   "Creux de bambou de soie",
+   "Triple Réchauffeur",
+   "Niveau du canthus latéral, sur le prolongement du sourcil",
+   "Repère de l'œil.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V1": [
+   "Jingming",
+   "Éclat des yeux",
+   "Vessie",
+   "0,1 cun dorsalement au canthus médial",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V2": [
+   "Cuanzhu",
+   "Bambous assemblés",
+   "Vessie",
+   "Sur le rebord supra-orbitaire, à l'extrémité médiale du sourcil",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E1": [
+   "Chengqi",
+   "Réception des larmes",
+   "Estomac",
+   "Ventralement au centre de la pupille, juste à l'intérieur du rebord infra-orbitaire",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E2": [
+   "Sibai",
+   "Quatre blancs",
+   "Estomac",
+   "Au centre du foramen infra-orbitaire",
+   "Indications à compléter.",
+   "",
+   "tête",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V11-V26": [
+   "Shu dorsaux (ligne interne)",
+   "Points Shu du dos",
+   "Vessie",
+   "Le long de la colonne, 1,5 cun latéralement à la ligne médiane dorsale (V11 à V26)",
+   "Voir les points individuels (V13 Poumon, V18 Foie, V20 Rate, V21 Estomac, V23 Rein, etc.).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V23": [
+   "Shenshu",
+   "Point Shu du Rein",
+   "Vessie",
+   "1,5 cun latéralement au bord caudal du processus épineux de L2",
+   "Point Shu dorsal du Rein.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V18": [
+   "Ganshu",
+   "Point Shu du Foie",
+   "Vessie",
+   "1,5 à 2 cm latéralement au processus épineux de T9",
+   "Point Shu dorsal du Foie.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V20": [
+   "Pishu",
+   "Point Shu de la Rate",
+   "Vessie",
+   "1,5 à 2 cm latéralement au processus épineux de T11",
+   "Point Shu dorsal de la Rate.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V21": [
+   "Weishu",
+   "Point Shu de l'Estomac",
+   "Vessie",
+   "Localisation à compléter",
+   "Point Shu dorsal de l'Estomac.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V14": [
+   "Jueyinshu",
+   "Point Shu du Péricarde",
+   "Vessie",
+   "Localisation à compléter",
+   "Calme le Shen et inhibe les vomissements (avec MC6).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V36": [
+   "Chengfu",
+   "Réception du soutien",
+   "Vessie",
+   "Ventralement à la tubérosité ischiatique, dans la gouttière entre le biceps fémoral et le semi-tendineux",
+   "Très utilisé.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "V40": [
+   "Weizhong",
+   "Milieu du pli",
+   "Vessie",
+   "Centre du pli poplité",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "F8": [
+   "Ququan",
+   "Source courbe",
+   "Foie",
+   "Entre le condyle médial et l'insertion du semi-membraneux et du semi-tendineux",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "F13": [
+   "Zhangmen",
+   "Porte du chapitre",
+   "Foie",
+   "Extrémité distale de la 12e côte",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "F14": [
+   "Qimen",
+   "Porte du cycle",
+   "Foie",
+   "6e espace intercostal, au niveau des mamelles",
+   "Croisement avec la Vésicule Biliaire : toux, dyspnée, douleur thoracique, mammite, agalactie.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "R10": [
+   "Yingu",
+   "Vallée du Yin",
+   "Rein",
+   "Au niveau de V40, dans le creux poplité",
+   "Indications à compléter.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E36": [
+   "Zusanli",
+   "Trois milles de la jambe",
+   "Estomac",
+   "À 3 cun distalement à E35, sur le muscle tibial crânial",
+   "Point tonique de Qi ; stase alimentaire (avec VC12).",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E37": [
+   "Shangjuxu",
+   "Grand vide supérieur",
+   "Estomac",
+   "À 6 cun distalement à E35, face crâniale du tibia, sur le tibial crânial",
+   "Constipation (avec E25 et V25).",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "E40": [
+   "Fenglong",
+   "Abondance",
+   "Estomac",
+   "À mi-chemin entre la malléole latérale et le sommet du tibia",
+   "Glaires.",
+   "",
+   "postérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC4": [
+   "Guanyuan",
+   "Barrière d'origine",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, caudalement à l'ombilic",
+   "Tonique général du Qi, chien et chat (avec VC6).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC6": [
+   "Qihai",
+   "Mer du Qi",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, caudalement à l'ombilic",
+   "Tonique général du Qi, chien et chat (avec VC4).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC11": [
+   "Jianli",
+   "Établir l'intérieur",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, 3 cun crânialement à l'ombilic",
+   "Peu utilisé.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC12": [
+   "Zhongwan",
+   "Cavité médiane",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, entre l'ombilic et le xiphoïde",
+   "Point d'alarme de l'Estomac, stase alimentaire (avec E36).",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC13": [
+   "Shangwan",
+   "Cavité supérieure",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, 5 cun crânialement à l'ombilic",
+   "Croisement VC, E, IG : vomissements, douleur gastrique.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC14": [
+   "Juque",
+   "Grand palais",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, aux 3/4 de la distance entre l'ombilic et le xiphoïde",
+   "Point d'alarme du Cœur : douleur thoracique, arythmies, ulcères gastriques, épilepsie, vomissements.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "VC17": [
+   "Shanzhong",
+   "Milieu du thorax",
+   "Vaisseau Conception",
+   "Ligne médiane ventrale, 4e espace intercostal",
+   "Indications à compléter.",
+   "",
+   "dos",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ],
+  "MC6": [
+   "Neiguan",
+   "Barrière interne",
+   "Péricarde",
+   "Localisation à compléter",
+   "Calme le Shen et inhibe les vomissements (avec V14) ; coma (avec TR5, GV26, R1).",
+   "",
+   "antérieur",
+   "Transposé",
+   "Xie's Veterinary Acupuncture (2007), chap. chien ; AJTCVM (revue anatomique, points de la tête) ; PMC (tableau canin)",
+   "Non évalué",
+   "Règles d'acupression non établies pour le chien."
+  ]
+ },
+ "syndromes": {},
+ "signs": {},
+ "symptoms": {},
+ "symSyn": {},
+ "synSign": {},
+ "protocols": {},
+ "pathologies": [],
+ "synNotes": {}
+};</script><script>
+const $=s=>document.querySelector(s);let curSym=null;
+if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<p style="background:#b00;color:#fff;padding:10px">Données non chargées.</p>')}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['diag','pts','path','mer','map'].forEach(t=>$('#'+t).hidden=t!==b.dataset.t)});
+function matches(){const q=norm($('#q').value.trim());return Object.entries(DATA.symptoms).filter(([k,v])=>!q||[v[0],...v[2]].some(t=>norm(t).includes(q)||q.includes(norm(t))))}
+function pmatch(){const q=norm($('#q').value.trim());return q?DATA.pathologies.filter(p=>norm(p.nom+' '+p.cat+' '+p.note).includes(q)):[]}
+function openPath(id){const p=DATA.pathologies.find(x=>x.id===id);curC=null;pachips();$('#paq').value=p.nom;palist();document.querySelector('nav button[data-t=path]').click();window.scrollTo(0,0)}
+function showSyms(){const out=matches(),pm=pmatch();let html='';
+if(out.length)html+=(pm.length?'<p class="n"><b>Symptômes</b></p>':'')+out.map(([k,v])=>`<span class="chip" data-k="${k}">${v[0]}</span>`).join('');
+if(pm.length)html+='<p class="n"><b>Pathologies</b></p>'+pm.map(p=>`<span class="chip" data-p="${p.id}">${p.nom}</span>`).join('');
+$('#symlist').innerHTML=html||'<p class="n">Aucun résultat. Essayez : fourbure, colique, souffle, épaule, hanche, œil.</p>';
+document.querySelectorAll('#symlist .chip').forEach(c=>c.onclick=()=>c.dataset.p?openPath(c.dataset.p):pick(c.dataset.k))}
+$('#q').oninput=showSyms;showSyms();
+function go(e){if(e)e.preventDefault();const m=matches(),pm=pmatch();if(m.length===1&&!pm.length)pick(m[0][0]);else if(!m.length&&pm.length===1)openPath(pm[0].id);else showSyms();return false}
+$('#f1').onsubmit=go;$('#go').onclick=go;
+function pick(k){curSym=k;const ids=new Set();Object.keys(DATA.symSyn[k]).forEach(s=>Object.keys(DATA.synSign[s]).forEach(i=>ids.add(i)));
+$('#symname').innerHTML=DATA.symptoms[k][0]+(DATA.pathologies.some(p=>p.sym.includes(k))?'<br><small>Pathologies liées : '+DATA.pathologies.filter(p=>p.sym.includes(k)).map(p=>`<a href="#" onclick="openPath('${p.id}');return false">${p.nom}</a>`).join(' · ')+'</small>':'');
+$('#signbox').innerHTML=[...ids].map(i=>`<label><input type="checkbox" value="${i}"><span>${DATA.signs[i][0]} <small class="n">(${DATA.signs[i][1]})</small></span></label>`).join('');
+$('#signs').hidden=false;$('#res').hidden=true;$('#signs').scrollIntoView({behavior:'smooth'})}
+$('#validate').onclick=()=>{calc();$('#res').hidden=false;$('#res').scrollIntoView({behavior:'smooth'})};
+function calc(){const ch=new Set([...document.querySelectorAll('#signbox input:checked')].map(c=>c.value));
+const r=Object.keys(DATA.symSyn[curSym]).map(s=>{const w=DATA.synSign[s];let p=0,m=0,why=[];for(const[i,v]of Object.entries(w)){if(v>0)m+=v;if(ch.has(i)){p+=v;why.push(DATA.signs[i][0])}}return{s,p,m,why}}).sort((a,b)=>b.p-a.p);
+$('#synres').innerHTML=r.map(x=>{const pc=Math.max(0,Math.round(100*x.p/x.m));const sy=DATA.syndromes[x.s],pr=DATA.protocols[curSym+'|'+x.s];
+return `<div class="card"><span class="pc">${pc}%</span><b>${sy[0]}</b><div class="bar"><i style="width:${pc}%"></i></div><p class="n">${sy[1]}. Principe : ${sy[2]}.</p><p class="n">Signes retenus : ${x.why.join(', ')||'aucun'}</p>
+${pr?`<p><b>${pr[0]}</b></p><p>${pr[1].map(p=>`<span class="tag" onclick="fiche('${p}')">${p}</span>`).join('')}</p><p class="n">${pr[2]}</p>`:'<p class="n">Pas de protocole pour cette combinaison.</p>'}</div>`}).join('')}
+function fiche(p){const d=DATA.points[p];$('#modal').hidden=false;$('#modal').innerHTML=`<div><h2>${p} · ${d[0]}</h2><p class="n"><i>${d[1]}</i></p><p><b>Méridien :</b> ${d[2]}</p><p><b>Localisation :</b> ${d[3]}</p><p><b>Action :</b> ${d[4]}</p>${d[9]?`<p><b>Acupression :</b> ${d[9]}</p><p class="n">${d[10]}</p>`:''}${d[7]?`<p class="n"><b>Fiabilité :</b> ${d[7]} · Source : ${d[8]}</p>`:''}${d[5]?'<p class="warn">'+d[5]+'</p>':''}<button class="btn" onclick="$('#modal').hidden=true">Fermer</button></div>`}
+$('#modal').onclick=e=>{if(e.target.id==='modal')e.target.hidden=true};
+
+const MERI=[['Poumon','P','#7d8590','Métal'],['Gros Intestin','GI','#7d8590','Métal'],['Estomac','E','#b8860b','Terre'],['Rate-Pancréas','RP','#b8860b','Terre'],['Cœur','C','#c0392b','Feu'],['Intestin Grêle','IG','#c0392b','Feu'],['Vessie','V','#1f4e79','Eau'],['Rein','R','#1f4e79','Eau'],['Péricarde','MC','#c0392b','Feu'],['Triple Réchauffeur','TR','#c0392b','Feu'],['Vésicule Biliaire','VB','#2e7d32','Bois'],['Foie','F','#2e7d32','Bois'],['Vaisseau Gouverneur','VG','#6a3d9a','Vaisseau'],['Vaisseau Conception','VC','#6a3d9a','Vaisseau'],['Extra-méridien','EM','#555','Hors méridien'],['Hors méridien','HM','#555','Hors méridien']];
+let curM=null;
+function icon(name){const m=MERI.find(x=>x[0]===name)||['','?','#555'];return `<span class="ic" style="background:${m[2]}" title="${name}${m[3]?' · '+m[3]:''}">${m[1]}</span>`}
+function chips(){const c={};Object.values(DATA.points).forEach(d=>c[d[2]]=(c[d[2]]||0)+1);$('#chips').innerHTML=MERI.filter(m=>c[m[0]]).map(m=>`<span class="chip ${curM===m[0]?'on':''}" data-m="${m[0]}">${icon(m[0])}${m[0]} (${c[m[0]]})</span>`).join('');document.querySelectorAll('#chips .chip').forEach(e=>e.onclick=()=>{curM=curM===e.dataset.m?null:e.dataset.m;chips();plist()})}
+function plist(){const q=norm($('#pq').value);if(!curM&&!q){$('#plist').innerHTML=!Object.keys(DATA.points).length?'<div class="card n">Aucune fiche pour cette espèce pour le moment.</div>':'';return}$('#plist').innerHTML=Object.entries(DATA.points).filter(([k,d])=>(!curM||d[2]===curM)&&(!q||norm(k+' '+d.join(' ')).includes(q))).map(([k,d])=>`<div class="card ptitle" onclick="fiche('${k}')" style="cursor:pointer;padding:8px 12px;display:flex;align-items:center;gap:8px">${icon(d[2])}<b>${k}</b><span>${d[0]}</span></div>`).join('')}
+chips();$('#pq').oninput=plist;plist();
+function links(p){const ids=[...new Set([...p.sym.flatMap(k=>Object.keys(DATA.symSyn[k]||{})),...p.syn])];if(!p.sym.length&&!ids.length)return '<p class="n"><b>Symptômes et syndromes :</b> pas encore reliés (aucune source équine retrouvée).</p>';const sy=p.sym.length?`<p class="n"><b>Symptôme lié :</b> ${p.sym.map(k=>`<span class="tag" onclick="gotoSym('${k}')">${DATA.symptoms[k][0]}</span>`).join(' ')}</p>`:'';const ss=ids.map(s=>`<li>${DATA.syndromes[s][0]}${DATA.synNotes[s]?` <small class="n">${DATA.synNotes[s]}</small>`:''}</li>`).join('');return sy+`<p class="n"><b>Syndromes MTC possibles :</b></p><ul>${ss}</ul><p class="n">${p.synsrc?'Source : '+p.synsrc+'. ':''}Liaison à valider ; seul le diagnostic par les signes observés tranche.</p>`}
+function gotoSym(k){document.querySelector('nav button[data-t=diag]').click();pick(k);window.scrollTo(0,0)}
+let curC=null,curS=null;const synIds=p=>[...new Set([...p.sym.flatMap(k=>Object.keys(DATA.symSyn[k]||{})),...p.syn])];
+function pachips(){const c={};DATA.pathologies.forEach(p=>c[p.cat]=(c[p.cat]||0)+1);$('#pachips').innerHTML=`<span class="chip ${curC?'':'on'}" data-c="">Toutes (${DATA.pathologies.length})</span>`+Object.keys(c).map(k=>`<span class="chip ${curC===k?'on':''}" data-c="${k}">${k} (${c[k]})</span>`).join('');document.querySelectorAll('#pachips .chip').forEach(e=>e.onclick=()=>{curC=curC===e.dataset.c?null:(e.dataset.c||null);pachips();palist()})}
+function palist(){const q=norm($('#paq').value);$('#palist').innerHTML=DATA.pathologies.filter(p=>(!curC||p.cat===curC)&&(!curS||synIds(p).includes(curS))&&(!q||norm(p.nom+' '+p.note+' '+p.points.join(' ')).includes(q))).map(p=>`<div class="card"><h2>${p.nom}</h2><p class="n">${p.cat}</p><p>${p.note}</p><div>${p.points.map(k=>`<span class="tag" onclick="fiche('${k}')">${k}</span>`).join(' ')}</div>${links(p)}${p.autres?`<p class="n"><b>Points hors base :</b> ${p.autres}</p>`:''}${p.vet?`<p class="warn">${p.vet}</p>`:''}<p class="n">Source : ${p.src}. ${p.statut}.</p></div>`).join('')}
+
+function pasyn(){const c={};DATA.pathologies.forEach(p=>synIds(p).forEach(s=>c[s]=(c[s]||0)+1));$('#pasyn').innerHTML=Object.keys(c).sort((x,y)=>c[y]-c[x]).map(s=>`<span class="chip ${curS===s?'on':''}" data-s="${s}">${DATA.syndromes[s][0]} (${c[s]})</span>`).join('');document.querySelectorAll('#pasyn .chip').forEach(e=>e.onclick=()=>{curS=curS===e.dataset.s?null:e.dataset.s;pasyn();palist()})}
+pachips();pasyn();$('#paq').oninput=palist;palist();
+
+
+const pos={tête:[20,20],antérieur:[90,150],dos:[200,40],postérieur:[320,150]};const cnt={};
+let svg='<svg viewBox="0 0 520 420" width="100%"><path d="M60 80 L110 40 L130 90 L190 100 L360 100 Q420 100 430 150 L420 260 L395 260 L385 170 L330 170 L320 260 L295 260 L290 170 L160 170 L150 260 L125 260 L120 150 Q90 130 60 110Z" fill="#efe3d0" stroke="#8a4f63" stroke-width="2"/>';
+for(const[k,d]of Object.entries(DATA.points)){const r=d[6];const n=cnt[r]=(cnt[r]||0)+1;const b=pos[r];const x=b[0]+((n-1)%4)*42,y=b[1]+Math.floor((n-1)/4)*20;svg+=`<g onclick="fiche('${k}')" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="7" fill="#8a4f63"/><text x="${x+9}" y="${y+4}">${k}</text></g>`}
+$('#mapbox').innerHTML=svg+'</svg>';
+const MER=[["P", "Poumon", "Métal", "Yin", "GI", "3h-5h", "Régule la respiration, le Qi défensif, la peau et les poils; ouvre le nez.", "Syndromes : Vent-Chaleur, Chaleur du Poumon, Vide de Qi du Poumon."], ["GI", "Gros Intestin", "Métal", "Yang", "P", "5h-7h", "Naît à l'extrémité du doigt, remonte le membre thoracique, l'épaule et le cou jusqu'à la face, près de la narine. Dégage l'extérieur, régule le Qi, soutient les tissus locaux du membre, de l'épaule et de la face.", "Syndromes : Chaleur, Humidité-Chaleur du tube digestif, Vent."], ["E", "Estomac", "Terre", "Yang", "RP", "7h-9h", "Réceptionne et digère les aliments; descend le Qi.", "Syndromes : Chaleur de l'Estomac, Froid de l'Estomac, stagnation alimentaire."], ["RP", "Rate-Pancréas", "Terre", "Yin", "E", "9h-11h", "Transforme et transporte les aliments et les liquides; gouverne les muscles; contient le Sang.", "Syndromes : Vide de Qi de la Rate, Humidité, Humidité-Chaleur."], ["C", "Cœur", "Feu", "Yin", "IG", "11h-13h", "Gouverne le Sang et abrite le Shen (esprit).", "Syndromes : Vide de Sang du Cœur, Feu du Cœur."], ["IG", "Intestin Grêle", "Feu", "Yang", "C", "13h-15h", "Sépare le pur de l'impur.", "Syndromes : Chaleur de l'Intestin Grêle."], ["V", "Vessie", "Eau", "Yang", "R", "15h-17h", "Stocke et évacue l'urine; porte les points Shu dorsaux de tous les organes.", "Syndromes : Humidité-Chaleur de la Vessie; points Shu pour traiter chaque organe."], ["R", "Rein", "Eau", "Yin", "V", "17h-19h", "Stocke l'Essence (Jing); gouverne les os, la moelle et l'eau.", "Syndromes : Vide de Yang du Rein, Vide de Yin du Rein."], ["MC", "Péricarde", "Feu (ministériel)", "Yin", "TR", "19h-21h", "Protège le Cœur; régule la circulation du sang.", "Syndromes : Chaleur du Péricarde, stase de Sang."], ["TR", "Triple Réchauffeur", "Feu (ministériel)", "Yang", "MC", "21h-23h", "Coordonne la circulation du Qi et des liquides entre les trois foyers.", "Syndromes : blocages de Qi, Humidité."], ["VB", "Vésicule Biliaire", "Bois", "Yang", "F", "23h-1h", "Stocke et excrète la bile; commande la prise de décision; point de passage des tendons.", "Syndromes : Chaleur de la Vésicule Biliaire, Humidité-Chaleur du Foie et de la Vésicule."], ["F", "Foie", "Bois", "Yin", "VB", "1h-3h", "Assure la libre circulation du Qi, stocke le Sang; gouverne les tendons et s'ouvre aux yeux.", "Syndromes : stagnation de Qi du Foie, Chaleur du Foie, Vide de Sang du Foie."], ["VG", "Vaisseau Gouverneur (Du Mai)", "Extraordinaire", "Yang", "", "", "Longe la ligne médiane dorsale; gouverne tous les méridiens Yang.", "Syndromes : douleurs de dos, troubles nerveux."], ["VC", "Vaisseau de Conception (Ren Mai)", "Extraordinaire", "Yin", "", "", "Longe la ligne médiane ventrale; gouverne tous les méridiens Yin.", "Syndromes : troubles digestifs, génito-urinaires."]];$('#merl').innerHTML=MER.map(m=>{const ps=Object.entries(DATA.points).filter(([k,d])=>d[2]===m[1]||(m[0]==='MC'&&d[2]==='Maître du Cœur')||d[2]===m[1].split(' (')[0]);return `<div class="card"><h2>${m[0]} · ${m[1]}</h2><p class="n">${m[2]} · ${m[3]}${m[4]?' · couplé : '+m[4]:''}${m[5]?' · heure : '+m[5]:''}</p><p>${m[6]}</p><p class="n">${m[7]}</p>${ps.length?'<p>'+ps.map(([k])=>`<span class="tag" onclick="fiche(\'${k}\')">${k}</span>`).join('')+'</p>':'<p class="n">Points à compléter.</p>'}</div>`}).join('');
+
+var sp='chien';
+const ESP=[['chien','Chien'],['chat','Chat'],['bovin','Bovin'],['porc','Porc'],['rongeurs','Rongeurs et autres']];
+const NOTE={chat:"Chat : aucune donnée saisie. Les localisations du chien ne se transposent pas telles quelles au chat ; il faut des sources félines.",bovin:"Bovins : aucune donnée saisie. Une norme chinoise est en préparation.",porc:"Porc : aucune donnée saisie. Une norme chinoise existe (T/CVMA 187-2024).",rongeurs:"Rongeurs et autres mammifères : aucune donnée saisie. Des normes chinoises sont en préparation pour le rat et le macaque.",chien:"Chien : lot de départ de 48 fiches, majoritairement des localisations ; indications souvent à compléter. Données non validées par un vétérinaire acupuncteur."};
+function setSp(s){sp=s;DATA.points=s==='chien'?DATA.chien:{};curM=null;$('#pq').value='';$('#spnote').hidden=false;$('#spnote').textContent=NOTE[s];spbar();chips();plist()}
+function spbar(){$('#spbar').innerHTML=ESP.map(e=>`<span class="chip ${sp===e[0]?'on':''}" data-s="${e[0]}" style="padding:6px 12px">${e[1]}</span>`).join('');document.querySelectorAll('#spbar .chip').forEach(e=>e.onclick=()=>setSp(e.dataset.s))}
+document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.t!=='pts')b.style.display='none'});
+document.querySelector('nav button[data-t=pts]').click();
+document.querySelector('#pts').appendChild(document.querySelector('#srcsec'));
+setSp('chien');
+
+</script></body></html>
